@@ -1,118 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ai image generator|Abhijit</title>
-  <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css"/>
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Create original images from text prompts with AI Image Generator.">
+  <title>AI Image Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="dark-theme">
   <div class="container">
-    <!-- Header -->
+    <div class="top-accent" aria-hidden="true"></div>
     <header class="header">
-    <div class="logo-wrapper">
-      <div class="logo">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <div class="logo-wrapper">
+        <div class="logo" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div>
+        <div>
+          <h1>AI Image Generator</h1>
+          <p class="header-subtitle">Turn a clear idea into an image.</p>
+        </div>
       </div>
-      <h1>AI image generator</h1>
-    </div>
-
-    <button class="theme-toggle">
-      <i class="fa-solid fa-moon"></i>
-    </button>
+      <div class="header-actions">
+        <button class="icon-button theme-toggle has-tooltip" type="button" aria-label="Switch to light theme" title="Switch theme" data-tooltip="Toggle appearance">
+          <svg class="ui-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="ui-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.2A8.6 8.6 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/></svg>
+        </button>
+        <button class="settings-button has-tooltip" id="settings-button" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" title="Generation settings" data-tooltip="Generation settings">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1A1.7 1.7 0 0 0 4.2 12H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg><span>Settings</span>
+        </button>
+      </div>
     </header>
 
-    <div class="main-content">
-      <form action="" class="prompt-form">
-        <!-- Prompt container -->
+    <main class="main-content">
+      <form class="prompt-form" id="prompt-form" novalidate>
+        <div class="prompt-heading">
+          <label for="prompt-input">Your prompt</label>
+          <span class="character-count" id="character-count">0 / 4000</span>
+        </div>
         <div class="prompt-container">
-          <textarea class="prompt-input" placeholder="Describe your imagination in detail..." required autofocus></textarea>
-          <button type="button" class="prompt-btn">
-             <i class="fa-solid fa-dice"></i>
+          <textarea id="prompt-input" class="prompt-input" maxlength="4000" rows="4" placeholder="Describe your imagination in detail..." aria-describedby="prompt-help" required></textarea>
+          <button type="button" class="prompt-btn has-tooltip" id="prompt-helper-button" aria-haspopup="dialog" aria-controls="prompt-helper-dialog" aria-label="Open local prompt helper" title="Prompt helper — runs locally" data-tooltip="Add visual details">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
           </button>
         </div>
-        
-        <!-- prompt actions/buttons -->
+        <p class="field-help" id="prompt-help">Be specific about the subject, setting, mood, and visual style.</p>
+        <div class="prompt-suggestions" aria-label="Prompt suggestions">
+          <span class="suggestions-label">Try</span>
+          <button class="suggestion-chip" type="button" data-prompt-suggestion="Editorial portrait of a botanist surrounded by oversized tropical leaves, soft window light, rich emerald tones">Editorial portrait</button>
+          <button class="suggestion-chip" type="button" data-prompt-suggestion="A sculptural glass perfume bottle on a sunlit stone pedestal, luxury product photography, warm shadows">Product still life</button>
+          <button class="suggestion-chip" type="button" data-prompt-suggestion="A quiet mountain lake at blue hour, tiny cabin lights reflected in still water, cinematic landscape">Quiet landscape</button>
+          <button class="suggestion-chip" type="button" data-prompt-suggestion="A whimsical paper-cut city floating among clouds, layered shapes, delicate texture, playful colors">Paper-cut world</button>
+        </div>
+
+        <div class="api-notice" id="api-notice" role="status" aria-live="polite">
+          <span class="notice-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>
+          <p class="notice-message">Connecting to Puter…</p>
+          <button class="notice-action" id="auth-action" type="button" hidden></button>
+        </div>
+
+        <div class="generation-controls">
+          <div class="controls-heading">
+            <span>Generation settings</span>
+            <span>Fine-tune your next image</span>
+          </div>
         <div class="prompt-actions">
           <div class="select-wrapper">
-            <select class="custom-select" required>
-              <option value="" selected disabled>Select model</option>
-              <option value="black-forest-labs/FLUX.1-dev">FLUX.1-dev</option>
-              <option value="black-forest-labs/FLUX.1-schnell">FLUX.1-schnell</option>
-              <option value="stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL</option>
-              <option value="runwayml/stable-diffusion-v1-5">stable Diffusion v1.5</option>
-              <option value="prompthero/openjourney">OpenJourney</option>
-            </select>
+            <label for="model-select">Model</label>
+            <div class="select-control">
+              <select class="custom-select" id="model-select" required disabled>
+                <option value="">Loading available models…</option>
+              </select>
+            </div>
+            <p class="select-description" id="model-description">Select a supported model.</p>
           </div>
-
           <div class="select-wrapper">
-            <select class="custom-select" required>
-              <option value="" selected disabled>Image Count</option>
-              <option value="">1 Image</option>
-              <option value="">2 Imagees</option>
-              <option value="">3 Images</option>
-              <option value="">4 Images</option>
-            </select>
+            <label for="count-select">Images</label>
+            <div class="select-control">
+              <select class="custom-select" id="count-select" required disabled>
+                <option value="">Choose count</option>
+              </select>
+            </div>
           </div>
-
           <div class="select-wrapper">
-            <select class="custom-select" required>
-              <option value="" selected disabled>Aspect Ratio</option>
-              <option value="1/1">1:1</option>
-              <option value="16/9">16:9</option>
-              <option value="9/16">9:16</option>
-            </select>
+            <label for="aspect-select">Aspect ratio</label>
+            <div class="select-control">
+              <select class="custom-select" id="aspect-select" required disabled>
+                <option value="">Choose ratio</option>
+              </select>
+            </div>
           </div>
-          
-          <button type="submit" class="generate-btn">
-            <i class="fa-solid fa-wand-sparkles"></i>
-            Generate
+          <button type="submit" class="generate-btn" id="generate-button">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+            <span>Generate</span>
           </button>
         </div>
-
-        <!-- Result gallery grid -->
-          <div class="gallery-grid">
-            <div class="img-card loading">
-              <div class="status-container">
-                <div class="spinner"></div>
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <p class="status-text">Generating...</p>
-              </div>
-              <img src="test.png" class="result-img">
-              <div class="img-overlay">
-                <button class="img-download-btn">
-                  <i class="fa-solid fa-download"></i>
-                </button>
-              </div>
-            </div>
-            <div class="img-card">
-              <img src="test.png" class="result-img">
-              <div class="img-overlay">
-                <button class="img-download-btn">
-                  <i class="fa-solid fa-download"></i>
-                </button>
-              </div>
-            </div><div class="img-card">
-              <img src="test.png" class="result-img">
-              <div class="img-overlay">
-                <button class="img-download-btn">
-                  <i class="fa-solid fa-download"></i>
-                </button>
-              </div>
-            </div><div class="img-card">
-              <img src="test.png" class="result-img">
-              <div class="img-overlay">
-                <button class="img-download-btn">
-                  <i class="fa-solid fa-download"></i>
-                </button>
-              </div>
-            </div>
-          </div>
+        </div>
       </form>
-    </div>
+
+      <section class="gallery-section" aria-labelledby="gallery-heading">
+        <div class="gallery-heading-row">
+          <div class="gallery-heading-copy">
+            <div class="gallery-title-line">
+              <h2 id="gallery-heading">Your creations</h2>
+              <span class="history-count" id="history-count" title="Saved in this browser">0 saved</span>
+            </div>
+            <p id="gallery-caption">Your generated images will appear here.</p>
+          </div>
+          <div class="gallery-heading-actions">
+            <span class="result-count" id="result-count" hidden></span>
+            <button class="clear-history-button has-tooltip" id="clear-history-button" type="button" disabled title="Clear saved image history" data-tooltip="Clear saved history">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-10 4v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg><span>Clear history</span>
+            </button>
+          </div>
+        </div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M6 15l3-3 3 3 2-2 3 3"/></svg></div>
+          <p>Your gallery is waiting</p>
+          <span>Write a prompt and generate your first image.</span>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite" aria-busy="false"></div>
+      </section>
+    </main>
   </div>
-  <script src="script.js"></script>
+
+  <dialog class="app-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" class="dialog-form">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="settings-title">Settings</h2>
+          <p>Choose the defaults used for new generations.</p>
+        </div>
+        <button class="icon-button dialog-close has-tooltip" type="button" data-close-dialog="settings-dialog" aria-label="Close settings" title="Close settings" data-tooltip="Close">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="dialog-field" for="settings-model">Default model
+        <select class="custom-select" id="settings-model" name="model" required></select>
+      </label>
+      <label class="dialog-field" for="settings-count">Default image count
+        <select class="custom-select" id="settings-count" name="count" required></select>
+      </label>
+      <label class="dialog-field" for="settings-aspect">Default aspect ratio
+        <select class="custom-select" id="settings-aspect" name="aspectRatio" required></select>
+      </label>
+      <label class="dialog-field" for="settings-quality">Image quality
+        <select class="custom-select" id="settings-quality" name="quality" required></select>
+      </label>
+      <label class="dialog-field" for="settings-theme">Appearance
+        <select class="custom-select" id="settings-theme" name="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="system">Use system setting</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" data-close-dialog="settings-dialog">Cancel</button>
+        <button class="generate-btn" type="submit">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog helper-dialog" id="prompt-helper-dialog" aria-labelledby="helper-title">
+    <form id="prompt-helper-form" class="dialog-form">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="helper-title">Prompt helper</h2>
+          <p>Choose details to add to your prompt.</p>
+        </div>
+        <button class="icon-button dialog-close has-tooltip" type="button" data-close-dialog="prompt-helper-dialog" aria-label="Close prompt helper" title="Close prompt helper" data-tooltip="Close">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="helper-note"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> This helper runs in your browser. It does not call an AI service.</p>
+      <fieldset class="helper-options">
+        <legend>Visual direction</legend>
+        <label class="helper-option"><input type="checkbox" name="enhancement" value="cinematic editorial photography"><span>Cinematic editorial style</span></label>
+        <label class="helper-option"><input type="checkbox" name="enhancement" value="soft directional lighting"><span>Soft directional lighting</span></label>
+        <label class="helper-option"><input type="checkbox" name="enhancement" value="a clear focal point and balanced composition"><span>Clear, balanced composition</span></label>
+        <label class="helper-option"><input type="checkbox" name="enhancement" value="a cohesive color palette and fine details"><span>Cohesive colors and fine detail</span></label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" data-close-dialog="prompt-helper-dialog">Cancel</button>
+        <button class="generate-btn" type="submit">Apply details</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-content">
+      <div class="dialog-heading preview-heading">
+        <h2 id="preview-title">Image preview</h2>
+        <button class="icon-button dialog-close has-tooltip" type="button" data-close-dialog="preview-dialog" aria-label="Close image preview" title="Close preview" data-tooltip="Close preview">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="preview-image-wrap"><img id="preview-image" alt="Full-size generated image"></div>
+      <p class="preview-prompt" id="preview-prompt"></p>
+      <a class="generate-btn preview-download" id="preview-download" download="generated-image.png">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg> Download image
+      </a>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js" defer></script>
 </body>
 </html>
